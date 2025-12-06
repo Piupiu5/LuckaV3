@@ -66,22 +66,21 @@ const TestimonialSection = () => {
 
       {/* === Tombol Selengkapnya === */}
       <motion.div
-        className="mt-12 flex justify-center md:justify-end sm:justify-center pr-10 relative z-10"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        viewport={{ once: true }}
-      >
-        <motion.div whileHover={{ x: 5, scale: 1.05 }}>
-          <Link
-            to="/testimoni"
-            className="flex items-center text-orange-500 font-semibold hover:underline"
-          >
-            Selengkapnya
-            <span className="ml-2 text-xl">↗</span>
-          </Link>
-        </motion.div>
-      </motion.div>
+  className="mt-10 sm:mt-12 flex justify-center md:justify-center pr-0 md:pr-10"
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, delay: 0.3 }}
+  viewport={{ once: true }}
+>
+  <motion.div
+  whileHover={{ scale: 1.05, x: 5 }}
+  whileTap={{ scale: 0.95 }}
+  className="flex items-center gap-2 bg-orange-500 text-white font-semibold px-6 py-3 rounded-full shadow-md cursor-pointer transition-all hover:bg-orange-600"
+>
+  <Link to="/testimoni">Selengkapnya <span className="text-xl">↗</span></Link>
+</motion.div>
+
+</motion.div>
     </section>
   );
 };

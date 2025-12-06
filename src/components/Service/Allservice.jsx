@@ -1,6 +1,20 @@
 import { motion } from "framer-motion";
 
 export default function Services() {
+  const fadeUp = {
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0 },
+  };
+
+  const staggerContainer = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.15,
+      },
+    },
+  };
+
   const categories = [
     {
       title: "Social Media Management",
@@ -144,33 +158,52 @@ export default function Services() {
 
   return (
     <section className="py-48 bg-white text-center">
-      <div className="max-w-6xl mx-auto px-4">
+      <motion.div
+        className="max-w-6xl mx-auto px-4"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true }}
+      >
+        {/* Title */}
         <motion.h2
           className="text-4xl md:text-6xl font-bold text-gray-900 mb-3"
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          variants={fadeUp}
         >
           <span className="text-orange-500">Apa yang Bisa </span>
           Kami Bantu untuk Brand Kamu?
         </motion.h2>
 
-        <p className="text-gray-600 md:text-xl mb-10">
+        {/* Subtitle */}
+        <motion.p
+          className="text-gray-600 md:text-xl mb-10"
+          variants={fadeUp}
+        >
           Kami hadir untuk jadi partner kreatif yang bantu brand kamu tumbuh lebih cepat.
-        </p>
+        </motion.p>
 
+        {/* Categories */}
         {categories.map((cat, i) => (
-          <div key={i} className="mb-14">
-            <h3 className="text-3xl md:text-5xl font-bold text text-orange-500 mb-8">
+          <motion.div key={i} className="mb-14" variants={fadeUp}>
+            <motion.h3
+              className="text-3xl md:text-5xl font-bold text-orange-500 mb-8"
+              variants={fadeUp}
+            >
               {cat.title}
-            </h3>
-            <div className="grid md:grid-cols-3 gap-6">
+            </motion.h3>
+
+            {/* Cards */}
+            <motion.div
+              className="grid md:grid-cols-3 gap-6"
+              variants={staggerContainer}
+            >
               {cat.packages.map((pkg, j) => (
                 <motion.div
                   key={j}
                   className="bg-orange-500 text-white rounded-2xl p-6 flex flex-col justify-between shadow-md"
+                  variants={fadeUp}
                   whileHover={{ scale: 1.05 }}
-                  transition={{ type: "spring", stiffness: 300 }}
+                  transition={{ type: "spring", stiffness: 200 }}
                 >
                   <div>
                     <h4 className="text-lg text-start font-bold mb-1">{pkg.name}</h4>
@@ -179,21 +212,28 @@ export default function Services() {
                       {pkg.desc}
                     </p>
                   </div>
+
                   <div>
                     <p className="text-md text-start mb-3">
                       <span className="font-semibold">Mulai dari</span><br />
                       {pkg.price}
                     </p>
-                    <button className="bg-white text-orange-600 font-semibold px-4 py-2 rounded-full hover:bg-gray-100 transition">
+
+                    {/* CTA Button */}
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="bg-white text-orange-600 font-semibold px-4 py-2 rounded-full hover:bg-gray-100 transition"
+                    >
                       PESAN SEKARANG
-                    </button>
+                    </motion.button>
                   </div>
                 </motion.div>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }
